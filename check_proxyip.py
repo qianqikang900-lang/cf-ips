@@ -106,11 +106,25 @@ def load_candidates(sources_path):
     merged = []
     seen = set()
     for url in load_sources(sources_path):
-        try:
-            text = fetch_text(url)
-        except Exception as e:
-            print(f"警告：拉取源失败 {url}（{e}）", file=sys.stderr)
-            continue
+        if url.startswith("dns:"):
+            domain = url[4:]
+            try:
+                req = urllib.request.Request(
+                    f"https://cloudflare-dns.com/dns-query?name={domain}&type=A",
+                    headers={"accept": "application/dns-json",
+                             "User-Agent": USER_AGENT})
+                with urllib.request.urlopen(req, timeout=FETCH_TIMEOUT) as resp:
+                    answers = json.load(resp).get("Answer", [])
+                text = "\n".join(a["data"] for a in answers if a.get("type") == 1)
+            except Exception as e:
+                print(f"警告：解析域名失败 {domain}（{e}）", file=sys.stderr)
+                continue
+        else:
+            try:
+                text = fetch_text(url)
+            except Exception as e:
+                print(f"警告：拉取源失败 {url}（{e}）", file=sys.stderr)
+                continue
         entries = parse_candidates(text)
         print(f"源 {url}：解析出 {len(entries)} 条")
         for key in entries:
