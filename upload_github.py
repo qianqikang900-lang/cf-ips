@@ -38,3 +38,5 @@ def upload(name, rows):
 
 upload("proxyip.txt", verified)
 upload("proxyip-tcp.txt", tcp_only)
+for f in sorted((base / "data/valid/countries").glob("*.txt")):
+    upload(f"proxyip-{f.stem}.txt", f.read_text().splitlines())
