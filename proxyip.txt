@@ -18,6 +18,7 @@ import argparse
 import asyncio
 import ipaddress
 import json
+import ssl
 import sys
 import time
 import urllib.request
@@ -140,15 +141,19 @@ async def tcp_probe(ip, port, timeout):
 
 async def http_verify(ip, port, timeout):
     """
-    阶段二：把候选当 HTTP 代理，请求 Cloudflare trace。
+    阶段二：TLS+SNI 连接候选（ProxyIP 为 TLS 反代），请求 Cloudflare trace。
     成功返回 (出口国, 出口IP, 延迟毫秒)，失败返回 None。
     """
     start = time.perf_counter()
+    ctx = ssl.create_default_context()
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE
     try:
         reader, writer = await asyncio.wait_for(
-            asyncio.open_connection(ip, port), timeout)
+            asyncio.open_connection(ip, port, ssl=ctx,
+                                    server_hostname=TRACE_HOST), timeout)
         request = (
-            f"GET http://{TRACE_HOST}{TRACE_PATH} HTTP/1.1\r\n"
+            f"GET {TRACE_PATH} HTTP/1.1\r\n"
             f"Host: {TRACE_HOST}\r\n"
             f"User-Agent: {USER_AGENT}\r\n"
             f"Connection: close\r\n\r\n"
