@@ -195,12 +195,13 @@ async def probe_all(candidates, concurrency, timeout, limit):
             if lat1 is None:
                 return None
             rec = {"ip": ip, "port": port, "cc": None, "exit_ip": None,
-                   "latency_ms": round(lat1), "level": "tcp"}
+                   "latency_ms": round(lat1), "tcp_ms": round(lat1),
+                   "tls_ms": None, "level": "tcp"}
             verified = await http_verify(ip, port, timeout)
             if verified:
                 cc, exit_ip, lat2 = verified
-                rec.update(cc=cc, exit_ip=exit_ip,
-                           latency_ms=round(lat2), level="http")
+                rec.update(cc=cc, exit_ip=exit_ip, tls_ms=round(lat2),
+                           level="http")
             return rec
 
     results = await asyncio.gather(*(probe_one(c) for c in candidates))
@@ -214,6 +215,8 @@ async def probe_all(candidates, concurrency, timeout, limit):
 def format_line(rec):
     """all.txt / countries 行格式：ip:port#CC-延迟ms（CC 未知写 --）"""
     cc = rec["cc"] or "--"
+    if rec.get("tls_ms"):
+        return f'{rec["ip"]}:{rec["port"]}#{cc}-tcp{rec["tcp_ms"]}ms-tls{rec["tls_ms"]}ms'
     return f'{rec["ip"]}:{rec["port"]}#{cc}-{rec["latency_ms"]}ms'
 
 
