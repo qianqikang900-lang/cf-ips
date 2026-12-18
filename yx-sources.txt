@@ -1,8 +1,7 @@
-# yx candidate sources (J6412 /opt/yx/run.sh)
-# JP candidates = bestcf JP + selfscan_jp + extra LancelotRar + extra Ahang
-# US candidates = bestcf US + extra LancelotRar + extra Ahang
-https://bestcf.pages.dev/random-region/JP/all.txt
-https://bestcf.pages.dev/random-region/US/all.txt
-https://raw.githubusercontent.com/qianqikang900-lang/cf-ips/main/selfscan_jp.txt
-https://cdn.jsdelivr.net/gh/LancelotRar/best-cf-ips@main/best-cf-ip-scanned-top100.txt
-https://cdn.jsdelivr.net/gh/ahang39/router@main/all.txt
+# yx candidate sources - edit here, J6412 syncs every run
+# format: URL@JP / URL@US / URL@JP,US   (# = comment)
+https://bestcf.pages.dev/random-region/JP/all.txt@JP
+https://bestcf.pages.dev/random-region/US/all.txt@US
+https://raw.githubusercontent.com/qianqikang900-lang/cf-ips/main/selfscan_jp.txt@JP
+https://cdn.jsdelivr.net/gh/LancelotRar/best-cf-ips@main/best-cf-ip-scanned-top100.txt@JP,US
+https://cdn.jsdelivr.net/gh/ahang39/router@main/all.txt@JP,US
