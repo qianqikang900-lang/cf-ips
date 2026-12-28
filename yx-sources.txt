@@ -3,3 +3,8 @@
 https://bestcf.pages.dev/random-region/JP/all.txt@JP
 https://bestcf.pages.dev/random-region/US/all.txt@US
 https://raw.githubusercontent.com/qianqikang900-lang/cf-ips/main/selfscan_jp.txt@JP
+https://bestcf.pages.dev/tiancheng/us.txt@US
+https://bestcf.pages.dev/tiancheng2/us.txt@US
+https://raw.githubusercontent.com/wshdliu/cf-us-residential-edgetunnel/refs/heads/main/output/add.txt@US
+https://bestcf.pages.dev/tiancheng/jp.txt@JP
+https://bestcf.pages.dev/tiancheng2/jp.txt@JP
